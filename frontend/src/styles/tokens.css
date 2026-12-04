@@ -1,0 +1,186 @@
+/**
+ * Patrium Design System — Design Tokens
+ *
+ * Identidade: corporativa, institucional, discreta. Neutros são cinza
+ * verdadeiro (sem tingimento azul). Primária é um verde profundo
+ * ("patrimônio/confiança/heritage"), não o azul genérico de SaaS.
+ * Dark mode é preto real, não azul-marinho disfarçado de preto.
+ */
+
+:root {
+  /* ---- Brand ---- */
+  --color-primary-50: #eef3f0;
+  --color-primary-100: #d4e3da;
+  --color-primary-200: #a9c7b5;
+  --color-primary-300: #7ea98f;
+  --color-primary-400: #4f8569;
+  --color-primary-500: #2f6649;
+  --color-primary-600: #22503a;
+  --color-primary-700: #1b3f2e;
+  --color-primary-800: #152f23;
+  --color-primary-900: #0f221a;
+
+  --color-secondary-50: #f2f2f1;
+  --color-secondary-100: #e1e0de;
+  --color-secondary-200: #c4c2be;
+  --color-secondary-300: #a6a39d;
+  --color-secondary-400: #827e76;
+  --color-secondary-500: #635f57;
+  --color-secondary-600: #4c4943;
+  --color-secondary-700: #3a3733;
+  --color-secondary-800: #2a2825;
+  --color-secondary-900: #1c1a18;
+
+  --color-accent-50: #faf4ea;
+  --color-accent-100: #f0e2c6;
+  --color-accent-200: #e1c590;
+  --color-accent-300: #cea35e;
+  --color-accent-400: #b9843c;
+  --color-accent-500: #9c6a2c;
+  --color-accent-600: #7d5423;
+  --color-accent-700: #5f3f1c;
+  --color-accent-800: #432c15;
+  --color-accent-900: #2c1c0e;
+
+  /* ---- Semantic states ---- */
+  --color-success-500: #2f7a4f;
+  --color-success-600: #246340;
+  --color-success-bg: #eaf3ec;
+  --color-success-border: #bcdcc6;
+
+  --color-warning-500: #a3701e;
+  --color-warning-600: #875c16;
+  --color-warning-bg: #faf1e2;
+  --color-warning-border: #e8cd98;
+
+  --color-error-500: #a3342c;
+  --color-error-600: #862a23;
+  --color-error-bg: #faeceb;
+  --color-error-border: #e8b9b4;
+
+  --color-info-500: #2c6a82;
+  --color-info-600: #23566a;
+  --color-info-bg: #e9f1f4;
+  --color-info-border: #b8d6e0;
+
+  /* ---- Surfaces & text — LIGHT ---- */
+  --color-background: #f7f6f4;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-border: #ddd9d3;
+  --color-border-strong: #c7c2ba;
+
+  --color-text-primary: #1c1a18;
+  --color-text-secondary: #4c4943;
+  --color-text-muted: #827e76;
+  --color-text-on-primary: #f7f6f4;
+
+  --shadow-color: 28 26 24;
+}
+
+.dark {
+  /* ---- Surfaces & text — DARK (preto real, sem navy) ---- */
+  --color-background: #0a0a09;
+  --color-surface: #131211;
+  --color-surface-elevated: #1b1a18;
+  --color-border: #2c2a27;
+  --color-border-strong: #3c3934;
+
+  --color-text-primary: #f2f0ed;
+  --color-text-secondary: #b8b3ac;
+  --color-text-muted: #817c74;
+  --color-text-on-primary: #f2f0ed;
+
+  --color-success-bg: #142019;
+  --color-success-border: #2a4a35;
+  --color-warning-bg: #201a10;
+  --color-warning-border: #4a3a1e;
+  --color-error-bg: #221413;
+  --color-error-border: #4a2b27;
+  --color-info-bg: #101c20;
+  --color-info-border: #234450;
+
+  --shadow-color: 0 0 0;
+}
+
+@theme inline {
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-200: var(--color-primary-200);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-900: var(--color-primary-900);
+
+  --color-secondary-50: var(--color-secondary-50);
+  --color-secondary-100: var(--color-secondary-100);
+  --color-secondary-200: var(--color-secondary-200);
+  --color-secondary-300: var(--color-secondary-300);
+  --color-secondary-400: var(--color-secondary-400);
+  --color-secondary-500: var(--color-secondary-500);
+  --color-secondary-600: var(--color-secondary-600);
+  --color-secondary-700: var(--color-secondary-700);
+  --color-secondary-800: var(--color-secondary-800);
+  --color-secondary-900: var(--color-secondary-900);
+
+  --color-accent-50: var(--color-accent-50);
+  --color-accent-100: var(--color-accent-100);
+  --color-accent-200: var(--color-accent-200);
+  --color-accent-300: var(--color-accent-300);
+  --color-accent-400: var(--color-accent-400);
+  --color-accent-500: var(--color-accent-500);
+  --color-accent-600: var(--color-accent-600);
+  --color-accent-700: var(--color-accent-700);
+  --color-accent-800: var(--color-accent-800);
+  --color-accent-900: var(--color-accent-900);
+
+  --color-success: var(--color-success-500);
+  --color-success-strong: var(--color-success-600);
+  --color-success-bg: var(--color-success-bg);
+  --color-success-border: var(--color-success-border);
+
+  --color-warning: var(--color-warning-500);
+  --color-warning-strong: var(--color-warning-600);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-warning-border: var(--color-warning-border);
+
+  --color-error: var(--color-error-500);
+  --color-error-strong: var(--color-error-600);
+  --color-error-bg: var(--color-error-bg);
+  --color-error-border: var(--color-error-border);
+
+  --color-info: var(--color-info-500);
+  --color-info-strong: var(--color-info-600);
+  --color-info-bg: var(--color-info-bg);
+  --color-info-border: var(--color-info-border);
+
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-on-primary: var(--color-text-on-primary);
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* ---- Radius: discreto, sem excesso de arredondamento ---- */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --radius-xl: 10px;
+
+  /* ---- Shadows: funcionais, não decorativas ---- */
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-md: 0 2px 6px rgb(var(--shadow-color) / 0.10), 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-lg: 0 8px 20px rgb(var(--shadow-color) / 0.14), 0 2px 6px rgb(var(--shadow-color) / 0.08);
+}

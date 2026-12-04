@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8"/>
+	<style>
+		body { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: #222; }
+		h1 { font-size: 18px; margin-bottom: 0; }
+		.numero { color: #555; margin-top: 2px; margin-bottom: 20px; }
+		.secao { margin-bottom: 14px; }
+		.secao h2 { font-size: 13px; margin-bottom: 4px; border-bottom: 1px solid #ccc; padding-bottom: 2px; }
+		table.itens { width: 100%; border-collapse: collapse; margin-top: 6px; }
+		table.itens th, table.itens td { border: 1px solid #999; padding: 4px 6px; text-align: left; font-size: 11px; }
+		table.itens th { background-color: #eee; }
+		table.assinaturas { width: 100%; margin-top: 40px; border-collapse: collapse; }
+		table.assinaturas td { width: 50%; vertical-align: bottom; text-align: left; padding: 0 14px; }
+		.area-assinatura { height: 90px; }
+		.selo { border: 1px solid #d8d4cc; border-radius: 5px; font-size: 10px; }
+		.selo__topo {
+			background-color: #26215c; color: #ffffff; font-size: 8.5px; letter-spacing: 0.5px;
+			padding: 4px 10px; border-radius: 4px 4px 0 0;
+		}
+		.selo__corpo { padding: 7px 10px; line-height: 1.5; }
+		.selo__nome { font-size: 12px; color: #111; }
+		.selo__tag {
+			display: inline-block; margin-left: 5px; background-color: #eeedfe; color: #3c3489;
+			border-radius: 3px; padding: 0 5px; font-size: 8px; vertical-align: middle;
+		}
+		.selo__info { color: #555; }
+		.selo__codigo { color: #555; font-family: Courier, monospace; font-size: 8.5px; margin-top: 2px; }
+		.selo--pendente .selo__topo { background-color: #b4b2a9; }
+		.linha { border-top: 1px solid #333; padding-top: 4px; font-size: 11px; margin-top: 10px; }
+		.detalhe { font-size: 9px; color: #555; }
+	</style>
+</head>
+<body>
+	<h1 th:text="${titulo}">Termo de Transferência</h1>
+	<p class="numero" th:text="'Nº ' + ${numero}">Nº TR-2026-000001</p>
+
+	<div class="secao">
+		<h2>Dados da Transferência</h2>
+		<p>Data da solicitação: <span th:text="${dataSolicitacao}"></span></p>
+		<p>Destino (unidade): <span th:text="${transferencia.unidadeDestino != null ? transferencia.unidadeDestino.nome : '—'}"></span></p>
+		<p>Destino (localização): <span th:text="${transferencia.localizacaoDestino != null ? transferencia.localizacaoDestino.nome : '—'}"></span></p>
+		<p>Motivo: <span th:text="${transferencia.motivo != null ? transferencia.motivo : '—'}"></span></p>
+		<p>Observações: <span th:text="${transferencia.observacao != null ? transferencia.observacao : '—'}"></span></p>
+	</div>
+
+	<div class="secao">
+		<h2>Itens Transferidos</h2>
+		<table class="itens">
+			<thead>
+				<tr>
+					<th>Patrimônio</th>
+					<th>Marca</th>
+					<th>Modelo</th>
+					<th>Nº Série</th>
+					<th>Origem (unidade)</th>
+					<th>Origem (localização)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="itemTransferencia : ${itens}">
+					<td th:text="${itemTransferencia.item.patrimonio}"></td>
+					<td th:text="${itemTransferencia.item.marca}"></td>
+					<td th:text="${itemTransferencia.item.modelo}"></td>
+					<td th:text="${itemTransferencia.item.numeroSerie != null ? itemTransferencia.item.numeroSerie : '—'}"></td>
+					<td th:text="${itemTransferencia.unidadeOrigem.nome}"></td>
+					<td th:text="${itemTransferencia.localizacaoOrigem != null ? itemTransferencia.localizacaoOrigem.nome : '—'}"></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="secao" th:if="${!substituicoes.isEmpty()}">
+		<h2>Itens substituídos</h2>
+		<p class="detalhe">Os itens abaixo entram no lugar dos itens indicados ao lado.</p>
+		<table class="itens">
+			<thead>
+				<tr>
+					<th>Item substituído (sai)</th>
+					<th>Destino do substituído</th>
+					<th>Item substituto (entra)</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="par : ${substituicoes}">
+					<td th:text="${par.substitui.item.patrimonio + ' — ' + par.substitui.item.marca + ' ' + par.substitui.item.modelo}"></td>
+					<td th:text="${par.substitui.unidadeDestino != null ? par.substitui.unidadeDestino.nome : '—'}"></td>
+					<td th:text="${par.item.patrimonio + ' — ' + par.item.marca + ' ' + par.item.modelo}"></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="secao">
+		<h2>Responsáveis</h2>
+		<p>Solicitante: <span th:text="${transferencia.solicitante.name + ' ' + transferencia.solicitante.lastName}"></span></p>
+		<p>Aprovação: <span th:text="${transferencia.responsavelAprovacao != null ? (transferencia.responsavelAprovacao.name + ' ' + transferencia.responsavelAprovacao.lastName) : '—'}"></span></p>
+	</div>
+
+	<table class="assinaturas">
+		<tr>
+			<td>
+				<div class="area-assinatura">
+					<div class="selo">
+						<div class="selo__topo">EMITIDO ELETRONICAMENTE</div>
+						<div class="selo__corpo">
+							<div class="selo__nome" th:text="${empresa}">Empresa</div>
+							<div class="selo__info" th:text="${dataGeracao} + ' · ' + ${numero}"></div>
+						</div>
+					</div>
+				</div>
+				<div class="linha" th:text="${empresa} + ' — Responsável pela Entrega'">Responsável pela Entrega</div>
+			</td>
+			<td>
+				<div class="area-assinatura">
+					<div th:if="${assinadoPor != null}" class="selo">
+						<div class="selo__topo">DOCUMENTO ASSINADO DIGITALMENTE</div>
+						<div class="selo__corpo">
+							<div class="selo__nome">
+								<span th:text="${assinadoPor}">Nome</span>
+								<span th:if="${assinadoPorInterno}" class="selo__tag">Usuário interno</span>
+							</div>
+							<div class="selo__info" th:text="${dataAssinatura}"></div>
+							<div class="selo__codigo" th:text="'Verificação: ' + ${codigoVerificacao}"></div>
+						</div>
+					</div>
+					<div th:if="${assinadoPor == null}" class="selo selo--pendente">
+						<div class="selo__topo">AGUARDANDO ASSINATURA</div>
+						<div class="selo__corpo">
+							<div class="selo__info">De quem recebe os itens</div>
+						</div>
+					</div>
+				</div>
+				<div class="linha">Responsável pelo Recebimento</div>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

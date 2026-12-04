@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8"/>
+	<style>
+		body { font-family: Helvetica, Arial, sans-serif; font-size: 11px; }
+		h1 { font-size: 16px; }
+		table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+		th, td { border: 1px solid #999; padding: 4px 6px; text-align: left; }
+		th { background-color: #eee; }
+	</style>
+</head>
+<body>
+	<h1>Relatório de Movimentações</h1>
+	<p>Período: <span th:text="${dataInicial}">01-01-2026</span> a <span th:text="${dataFinal}">31-01-2026</span></p>
+	<table>
+		<thead>
+			<tr>
+				<th>Data/Hora</th>
+				<th>Tipo</th>
+				<th>Proprietário Anterior</th>
+				<th>Unidade Anterior</th>
+				<th>Novo Proprietário</th>
+				<th>Nova Unidade</th>
+				<th>Responsável</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:each="movimentacao : ${movimentacoes}">
+				<td th:text="${movimentacao.movementDateTime}"></td>
+				<td th:text="${movimentacao.movementType}"></td>
+				<td th:text="${movimentacao.previousOwner}"></td>
+				<td th:text="${movimentacao.previousUnitLocation}"></td>
+				<td th:text="${movimentacao.newOwner}"></td>
+				<td th:text="${movimentacao.newUnitLocation}"></td>
+				<td th:text="${movimentacao.nameUser}"></td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>

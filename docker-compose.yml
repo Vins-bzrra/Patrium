@@ -1,0 +1,63 @@
+# Sobe o Patrium completo: banco, API e frontend.
+#   docker compose up -d
+# Depois veja a senha do admin (gerada na primeira subida) e acesse http://localhost:8080:
+#   docker compose logs backend | grep -A4 "administrador criado"
+# Para personalizar, crie um arquivo .env ao lado deste (veja .env.example).
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: patrium
+      POSTGRES_USER: patrium
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-patrium}
+      TZ: ${TZ:-America/Sao_Paulo}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U patrium -d patrium"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/patrium
+      DB_USERNAME: patrium
+      DB_PASSWORD: ${DB_PASSWORD:-patrium}
+      ADMIN_REGISTRATION: admin
+      # Vazio = senha aleatória de 12 caracteres, gerada sempre que o banco é criado do zero.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      # Vazio = gerado automaticamente e guardado no volume backend-data.
+      JWT_SECRET: ${JWT_SECRET:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TZ: ${TZ:-America/Sao_Paulo}
+      JAVA_OPTS: ${JAVA_OPTS:--XX:MaxRAMPercentage=75}
+    volumes:
+      - backend-data:/app/data
+    healthcheck:
+      # 401 sem login = API no ar.
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8082/api/users/me 2>&1 | grep -q 401"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${PATRIUM_PORT:-8080}:80"
+
+volumes:
+  db-data:
+  backend-data:
